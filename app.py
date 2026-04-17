@@ -7,36 +7,29 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-# ─────────────────────────────────────────────────────────────────────────────
 # CONFIG — update these paths before running
-# ─────────────────────────────────────────────────────────────────────────────
 TOPIC_CSV   = "/Users/dharavbhatt/exam_mapper/final_cleaned_dataset_cleaned_multi_state.csv"
 PATTERN_CSV = "/Users/dharavbhatt/exam_mapper/exam_pattern_features_final4_3.csv"
 
-# ─────────────────────────────────────────────────────────────────────────────
 # FASTAPI APP
-# ─────────────────────────────────────────────────────────────────────────────
 app = FastAPI(
     title="Exam Recommender API",
     description="Recommends similar exams based on syllabus + exam pattern similarity.",
     version="1.0.0",
 )
 
-# ── CORS ──────────────────────────────────────────────────────────────────────
+# CORS 
 # Allow all origins during development.
-# For production, replace ["*"] with your frontend domain:
-#   e.g. ["https://yourapp.com", "https://www.yourapp.com"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],       # ← restrict in production
+    allow_origins=["*"],       
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ─────────────────────────────────────────────────────────────────────────────
 # PYDANTIC MODELS
-# ─────────────────────────────────────────────────────────────────────────────
 class RecommendRequest(BaseModel):
     exam_id:      str
     top_n:        Optional[int]  = 10
@@ -71,9 +64,8 @@ class RecommendResponse(BaseModel):
     target_exam:     str
     recommendations: list[RecommendResult]
 
-# ─────────────────────────────────────────────────────────────────────────────
 # CORE FUNCTIONS  (from examrecom.py)
-# ─────────────────────────────────────────────────────────────────────────────
+
 META_COLS = ["state_code", "state_name", "exam_level", "exam_category", "exam_id"]
 
 def cosine_similarity(v1, v2) -> float:
@@ -158,9 +150,7 @@ def build_matrix(exams: list) -> list[dict]:
             })
     return results
 
-# ─────────────────────────────────────────────────────────────────────────────
 # STARTUP — load data once, keep in memory
-# ─────────────────────────────────────────────────────────────────────────────
 EXAMS:    list = []
 META_MAP: dict = {}
 MATRIX:   list = []
@@ -178,9 +168,7 @@ def startup_event():
     MATRIX = build_matrix(EXAMS)
     print(f"Loaded {len(EXAMS)} exams, {len(MATRIX)} pairs")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # ROUTES
-# ─────────────────────────────────────────────────────────────────────────────
 
 @app.get("/", tags=["Health"])
 def root():
