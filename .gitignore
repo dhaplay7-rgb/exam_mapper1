@@ -1,6 +1,8 @@
-/venv311/
-# Python cache
+venv311/
+
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+
+.DS_Store
