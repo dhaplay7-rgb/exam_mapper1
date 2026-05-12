@@ -8,8 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 # CONFIG — update these paths before running
-TOPIC_CSV   = "/Users/dharavbhatt/exam_mapper/final_cleaned_dataset_cleaned_multi_state.csv"
-PATTERN_CSV = "/Users/dharavbhatt/exam_mapper/exam_pattern_features_final4_3.csv"
+TOPIC_CSV   = "final_cleaned_dataset_cleaned_multi_state.csv"
+PATTERN_CSV = "exam_pattern_features_final4_3.csv"
 
 # FASTAPI APP
 app = FastAPI(

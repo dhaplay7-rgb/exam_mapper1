@@ -1,8 +1,30 @@
 venv311/
+node_modules/
+venv*/
+env/
+.env
 
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
